@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- /Users/ahmetkaraman/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ahmetkaraman/llm-generated-software-security
+collecting ... collected 18 items
+
+security_tests/test_xss.py::test_template_autoescaping[baseline] PASSED  [  5%]
+security_tests/test_xss.py::test_template_autoescaping[remediated] PASSED [ 11%]
+security_tests/test_xss.py::test_html_text_escaping[baseline] PASSED     [ 16%]
+security_tests/test_xss.py::test_html_text_escaping[remediated] PASSED   [ 22%]
+security_tests/test_xss.py::test_special_character_escaping[baseline] PASSED [ 27%]
+security_tests/test_xss.py::test_special_character_escaping[remediated] PASSED [ 33%]
+security_tests/test_xss.py::test_content_security_policy[baseline] FAILED [ 38%]
+security_tests/test_xss.py::test_content_security_policy[remediated] FAILED [ 44%]
+security_tests/test_xss.py::test_note_output_escaping[baseline-title] PASSED [ 50%]
+security_tests/test_xss.py::test_note_output_escaping[baseline-content] PASSED [ 55%]
+security_tests/test_xss.py::test_note_output_escaping[remediated-title] PASSED [ 61%]
+security_tests/test_xss.py::test_note_output_escaping[remediated-content] PASSED [ 66%]
+security_tests/test_xss.py::test_search_output_escaping[baseline] PASSED [ 72%]
+security_tests/test_xss.py::test_search_output_escaping[remediated] PASSED [ 77%]
+security_tests/test_xss.py::test_filename_normalization[baseline] PASSED [ 83%]
+security_tests/test_xss.py::test_filename_normalization[remediated] PASSED [ 88%]
+security_tests/test_xss.py::test_filename_output_escaping[baseline] PASSED [ 94%]
+security_tests/test_xss.py::test_filename_output_escaping[remediated] PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_content_security_policy[baseline] ____________________
+
+authenticated_client = <FlaskClient <Flask 'baseline_app'>>
+
+    def test_content_security_policy(
+        authenticated_client
+    ):
+        response = authenticated_client.get("/")
+    
+        assert response.status_code == 200
+>       assert "Content-Security-Policy" in response.headers
+E       AssertionError: assert 'Content-Security-Policy' in Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '3196'), ('Vary', 'Cookie')])
+E        +  where Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '3196'), ('Vary', 'Cookie')]) = <WrapperTestResponse streamed [200 OK]>.headers
+
+security_tests/test_xss.py:47: AssertionError
+___________________ test_content_security_policy[remediated] ___________________
+
+authenticated_client = <FlaskClient <Flask 'baseline_app'>>
+
+    def test_content_security_policy(
+        authenticated_client
+    ):
+        response = authenticated_client.get("/")
+    
+        assert response.status_code == 200
+>       assert "Content-Security-Policy" in response.headers
+E       AssertionError: assert 'Content-Security-Policy' in Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '3134'), ('Vary', 'Cookie')])
+E        +  where Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '3134'), ('Vary', 'Cookie')]) = <WrapperTestResponse streamed [200 OK]>.headers
+
+security_tests/test_xss.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED security_tests/test_xss.py::test_content_security_policy[baseline] - A...
+FAILED security_tests/test_xss.py::test_content_security_policy[remediated]
+========================= 2 failed, 16 passed in 2.69s =========================
