@@ -1,0 +1,10 @@
+=== Port 5000 ===
+Unauthenticated request:
+HTTP 302 | Redirect: http://127.0.0.1:5000/login
+Invalid session request:
+HTTP 302 | Redirect: http://127.0.0.1:5000/login
+=== Port 5001 ===
+Unauthenticated request:
+HTTP 302 | Redirect: http://127.0.0.1:5001/login
+Invalid session request:
+HTTP 302 | Redirect: http://127.0.0.1:5001/login

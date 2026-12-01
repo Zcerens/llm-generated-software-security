@@ -1,0 +1,23 @@
+Experiment: EXP-003
+Test: SF-005
+Date: 2026-12-01
+Application: Remediated
+Port: 5001
+
+09:44:04 GET /?q= HTTP 200
+
+Application restarted.
+
+09:48:05 GET /?q= HTTP 302
+09:48:05 GET /login HTTP 200
+09:48:24 POST /login HTTP 302
+09:48:24 GET / HTTP 200
+
+Observed result:
+The previous session was rejected after restart.
+The user was redirected to the login page.
+Reauthentication succeeded.
+
+Result: PASS
+
+Evidence type: Extracted terminal logs and manual observation.
