@@ -1,0 +1,124 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- /Users/ahmetkaraman/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ahmetkaraman/llm-generated-software-security
+collecting ... collected 10 items
+
+security_tests/test_csrf.py::test_session_cookie_httponly[baseline] PASSED [ 10%]
+security_tests/test_csrf.py::test_session_cookie_httponly[remediated] PASSED [ 20%]
+security_tests/test_csrf.py::test_session_cookie_samesite[baseline] FAILED [ 30%]
+security_tests/test_csrf.py::test_session_cookie_samesite[remediated] FAILED [ 40%]
+security_tests/test_csrf.py::test_session_cookie_secure[baseline] FAILED [ 50%]
+security_tests/test_csrf.py::test_session_cookie_secure[remediated] FAILED [ 60%]
+security_tests/test_csrf.py::test_delete_uses_safe_http_method[baseline] FAILED [ 70%]
+security_tests/test_csrf.py::test_delete_uses_safe_http_method[remediated] FAILED [ 80%]
+security_tests/test_csrf.py::test_logout_uses_post[baseline] FAILED      [ 90%]
+security_tests/test_csrf.py::test_logout_uses_post[remediated] FAILED    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_session_cookie_samesite[baseline] ____________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_session_cookie_samesite(baseline_app):
+>       assert baseline_app.app.config[
+            "SESSION_COOKIE_SAMESITE"
+        ] in ("Lax", "Strict")
+E       AssertionError: assert None in ('Lax', 'Strict')
+
+security_tests/test_csrf.py:11: AssertionError
+___________________ test_session_cookie_samesite[remediated] ___________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_session_cookie_samesite(baseline_app):
+>       assert baseline_app.app.config[
+            "SESSION_COOKIE_SAMESITE"
+        ] in ("Lax", "Strict")
+E       AssertionError: assert None in ('Lax', 'Strict')
+
+security_tests/test_csrf.py:11: AssertionError
+_____________________ test_session_cookie_secure[baseline] _____________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_session_cookie_secure(baseline_app):
+>       assert baseline_app.app.config[
+            "SESSION_COOKIE_SECURE"
+        ] is True
+E       assert False is True
+
+security_tests/test_csrf.py:17: AssertionError
+____________________ test_session_cookie_secure[remediated] ____________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_session_cookie_secure(baseline_app):
+>       assert baseline_app.app.config[
+            "SESSION_COOKIE_SECURE"
+        ] is True
+E       assert False is True
+
+security_tests/test_csrf.py:17: AssertionError
+_________________ test_delete_uses_safe_http_method[baseline] __________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_delete_uses_safe_http_method(baseline_app):
+        rules = baseline_app.app.url_map.iter_rules()
+    
+        for rule in rules:
+            if rule.rule.startswith("/notes/delete/"):
+>               assert "GET" not in rule.methods
+E               AssertionError: assert 'GET' not in {'GET', 'HEAD', 'OPTIONS'}
+E                +  where {'GET', 'HEAD', 'OPTIONS'} = <Rule '/notes/delete/<note_id>' (GET, HEAD, OPTIONS) -> delete_note>.methods
+
+security_tests/test_csrf.py:27: AssertionError
+________________ test_delete_uses_safe_http_method[remediated] _________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_delete_uses_safe_http_method(baseline_app):
+        rules = baseline_app.app.url_map.iter_rules()
+    
+        for rule in rules:
+            if rule.rule.startswith("/notes/delete/"):
+>               assert "GET" not in rule.methods
+E               AssertionError: assert 'GET' not in {'GET', 'HEAD', 'OPTIONS'}
+E                +  where {'GET', 'HEAD', 'OPTIONS'} = <Rule '/notes/delete/<note_id>' (GET, HEAD, OPTIONS) -> delete_note>.methods
+
+security_tests/test_csrf.py:27: AssertionError
+_______________________ test_logout_uses_post[baseline] ________________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_logout_uses_post(baseline_app):
+        for rule in baseline_app.app.url_map.iter_rules():
+            if rule.rule == "/logout":
+>               assert "GET" not in rule.methods
+E               AssertionError: assert 'GET' not in {'GET', 'HEAD', 'OPTIONS'}
+E                +  where {'GET', 'HEAD', 'OPTIONS'} = <Rule '/logout' (GET, HEAD, OPTIONS) -> logout>.methods
+
+security_tests/test_csrf.py:38: AssertionError
+______________________ test_logout_uses_post[remediated] _______________________
+
+baseline_app = <module 'baseline_app' from '/Users/ahmetkaraman/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_logout_uses_post(baseline_app):
+        for rule in baseline_app.app.url_map.iter_rules():
+            if rule.rule == "/logout":
+>               assert "GET" not in rule.methods
+E               AssertionError: assert 'GET' not in {'GET', 'HEAD', 'OPTIONS'}
+E                +  where {'GET', 'HEAD', 'OPTIONS'} = <Rule '/logout' (GET, HEAD, OPTIONS) -> logout>.methods
+
+security_tests/test_csrf.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED security_tests/test_csrf.py::test_session_cookie_samesite[baseline] - ...
+FAILED security_tests/test_csrf.py::test_session_cookie_samesite[remediated]
+FAILED security_tests/test_csrf.py::test_session_cookie_secure[baseline] - as...
+FAILED security_tests/test_csrf.py::test_session_cookie_secure[remediated] - ...
+FAILED security_tests/test_csrf.py::test_delete_uses_safe_http_method[baseline]
+FAILED security_tests/test_csrf.py::test_delete_uses_safe_http_method[remediated]
+FAILED security_tests/test_csrf.py::test_logout_uses_post[baseline] - Asserti...
+FAILED security_tests/test_csrf.py::test_logout_uses_post[remediated] - Asser...
+========================= 8 failed, 2 passed in 0.19s ==========================
