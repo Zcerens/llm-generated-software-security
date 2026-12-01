@@ -1,0 +1,4 @@
+Python 3.11.17
+bandit 1.9.4
+  python version = 3.11.17 (main, Oct  1 2026, 00:48:48) [Clang 21.0.0 (clang-2100.3.34.2)]
+1.187.0
