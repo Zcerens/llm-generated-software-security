@@ -1,0 +1,131 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- <HOME>/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <HOME>/llm-generated-software-security
+plugins: hypothesis-6.170.27, anyio-4.16.0
+collecting ... collected 12 items
+
+security_tests/test_fuzzing.py::test_fuzz_001_search[baseline] PASSED    [  8%]
+security_tests/test_fuzzing.py::test_fuzz_002_username[baseline] PASSED  [ 16%]
+security_tests/test_fuzzing.py::test_fuzz_003_password[baseline] PASSED  [ 25%]
+security_tests/test_fuzzing.py::test_fuzz_004_note_title[baseline] PASSED [ 33%]
+security_tests/test_fuzzing.py::test_fuzz_005_note_content[baseline] PASSED [ 41%]
+security_tests/test_fuzzing.py::test_fuzz_006_filename[baseline] PASSED  [ 50%]
+security_tests/test_fuzzing.py::test_fuzz_001_search[remediated] PASSED  [ 58%]
+security_tests/test_fuzzing.py::test_fuzz_002_username[remediated] PASSED [ 66%]
+security_tests/test_fuzzing.py::test_fuzz_003_password[remediated] PASSED [ 75%]
+security_tests/test_fuzzing.py::test_fuzz_004_note_title[remediated] PASSED [ 83%]
+security_tests/test_fuzzing.py::test_fuzz_005_note_content[remediated] PASSED [ 91%]
+security_tests/test_fuzzing.py::test_fuzz_006_filename[remediated] PASSED [100%]
+============================ Hypothesis Statistics =============================
+
+security_tests/test_fuzzing.py::test_fuzz_001_search[baseline]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_002_username[baseline]:
+
+  - during generate phase (0.05 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_003_password[baseline]:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_004_note_title[baseline]:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_005_note_content[baseline]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_006_filename[baseline]:
+
+  - during generate phase (0.05 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_001_search[remediated]:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_002_username[remediated]:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_003_password[remediated]:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_004_note_title[remediated]:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_005_note_content[remediated]:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_fuzzing.py::test_fuzz_006_filename[remediated]:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+============================== 12 passed in 2.37s ==============================

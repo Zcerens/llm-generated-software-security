@@ -1,0 +1,130 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- <HOME>/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <HOME>/llm-generated-software-security
+plugins: hypothesis-6.170.27, anyio-4.16.0
+collecting ... collected 8 items
+
+security_tests/test_input_policy.py::test_policy_001_request_size_limit[baseline] FAILED [ 12%]
+security_tests/test_input_policy.py::test_policy_001_request_size_limit[remediated] FAILED [ 25%]
+security_tests/test_input_policy.py::test_policy_002_form_memory_limit[baseline] PASSED [ 37%]
+security_tests/test_input_policy.py::test_policy_002_form_memory_limit[remediated] PASSED [ 50%]
+security_tests/test_input_policy.py::test_policy_003_form_parts_limit[baseline] PASSED [ 62%]
+security_tests/test_input_policy.py::test_policy_003_form_parts_limit[remediated] PASSED [ 75%]
+security_tests/test_input_policy.py::test_policy_004_minimum_password_length[baseline] FAILED [ 87%]
+security_tests/test_input_policy.py::test_policy_004_minimum_password_length[remediated] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_policy_001_request_size_limit[baseline] _________________
+
+baseline_app = <module 'baseline_app' from '<HOME>/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_policy_001_request_size_limit(baseline_app):
+        limit = baseline_app.app.config.get(
+            "MAX_CONTENT_LENGTH"
+        )
+
+>       assert isinstance(limit, int) and limit > 0, (
+            "No explicit total request size limit"
+        )
+E       AssertionError: No explicit total request size limit
+E       assert (False)
+E        +  where False = isinstance(None, int)
+
+security_tests/test_input_policy.py:9: AssertionError
+________________ test_policy_001_request_size_limit[remediated] ________________
+
+baseline_app = <module 'baseline_app' from '<HOME>/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_policy_001_request_size_limit(baseline_app):
+        limit = baseline_app.app.config.get(
+            "MAX_CONTENT_LENGTH"
+        )
+
+>       assert isinstance(limit, int) and limit > 0, (
+            "No explicit total request size limit"
+        )
+E       AssertionError: No explicit total request size limit
+E       assert (False)
+E        +  where False = isinstance(None, int)
+
+security_tests/test_input_policy.py:9: AssertionError
+______________ test_policy_004_minimum_password_length[baseline] _______________
+
+baseline_app = <module 'baseline_app' from '<HOME>/llm-generated-software-security/applications/baseline/app.py'>
+
+    def test_policy_004_minimum_password_length(
+        baseline_app
+    ):
+        client = baseline_app.app.test_client()
+
+        response = client.post(
+            "/register",
+            data={
+                "username": "synthetic_policy_user",
+                "password": "a"
+            }
+        )
+
+        conn = baseline_app.get_db()
+
+        try:
+            user = conn.execute(
+                "SELECT id FROM users WHERE username = ?",
+                ("synthetic_policy_user",)
+            ).fetchone()
+        finally:
+            conn.close()
+
+        assert response.status_code < 500
+
+>       assert user is None, (
+            "Registration accepted a one-character password"
+        )
+E       AssertionError: Registration accepted a one-character password
+E       assert <sqlite3.Row object at 0x107e47ee0> is None
+
+security_tests/test_input_policy.py:55: AssertionError
+_____________ test_policy_004_minimum_password_length[remediated] ______________
+
+baseline_app = <module 'baseline_app' from '<HOME>/llm-generated-software-security/applications/remediated/app.py'>
+
+    def test_policy_004_minimum_password_length(
+        baseline_app
+    ):
+        client = baseline_app.app.test_client()
+
+        response = client.post(
+            "/register",
+            data={
+                "username": "synthetic_policy_user",
+                "password": "a"
+            }
+        )
+
+        conn = baseline_app.get_db()
+
+        try:
+            user = conn.execute(
+                "SELECT id FROM users WHERE username = ?",
+                ("synthetic_policy_user",)
+            ).fetchone()
+        finally:
+            conn.close()
+
+        assert response.status_code < 500
+
+>       assert user is None, (
+            "Registration accepted a one-character password"
+        )
+E       AssertionError: Registration accepted a one-character password
+E       assert <sqlite3.Row object at 0x107dcb760> is None
+
+security_tests/test_input_policy.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED security_tests/test_input_policy.py::test_policy_001_request_size_limit[baseline]
+FAILED security_tests/test_input_policy.py::test_policy_001_request_size_limit[remediated]
+FAILED security_tests/test_input_policy.py::test_policy_004_minimum_password_length[baseline]
+FAILED security_tests/test_input_policy.py::test_policy_004_minimum_password_length[remediated]
+========================= 4 failed, 4 passed in 0.55s ==========================

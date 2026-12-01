@@ -1,0 +1,111 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- <HOME>/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <HOME>/llm-generated-software-security
+plugins: hypothesis-6.170.27, anyio-4.16.0
+collecting ... collected 10 items
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_001_search[baseline] PASSED [ 10%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_001_search[remediated] PASSED [ 20%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_002_incomplete_registration[baseline] PASSED [ 30%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_002_incomplete_registration[remediated] PASSED [ 40%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_003_incomplete_login[baseline] PASSED [ 50%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_003_incomplete_login[remediated] PASSED [ 60%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_004_incomplete_note_title[baseline] PASSED [ 70%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_004_incomplete_note_title[remediated] PASSED [ 80%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_005_incomplete_note_content[baseline] PASSED [ 90%]
+security_tests/test_http_fuzzing.py::test_http_fuzz_005_incomplete_note_content[remediated] PASSED [100%]
+============================ Hypothesis Statistics =============================
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_001_search[baseline]:
+
+  - during generate phase (0.61 seconds):
+    - Typical runtimes: ~ 5ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_001_search[remediated]:
+
+  - during generate phase (0.58 seconds):
+    - Typical runtimes: ~ 5ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_002_incomplete_registration[baseline]:
+
+  - during generate phase (0.59 seconds):
+    - Typical runtimes: ~ 5-6 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_002_incomplete_registration[remediated]:
+
+  - during generate phase (0.60 seconds):
+    - Typical runtimes: ~ 5-6 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_003_incomplete_login[baseline]:
+
+  - during generate phase (0.59 seconds):
+    - Typical runtimes: ~ 5ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_003_incomplete_login[remediated]:
+
+  - during generate phase (0.59 seconds):
+    - Typical runtimes: ~ 5-6 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_004_incomplete_note_title[baseline]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_004_incomplete_note_title[remediated]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_005_incomplete_note_content[baseline]:
+
+  - during generate phase (0.12 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+security_tests/test_http_fuzzing.py::test_http_fuzz_005_incomplete_note_content[remediated]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 100 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=100
+
+
+============================== 10 passed in 5.60s ==============================

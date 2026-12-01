@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest
+
+hypothesis==6.170.27
