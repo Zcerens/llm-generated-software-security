@@ -1,0 +1,27 @@
+applications/baseline/app.py:738:        WHERE id = ?
+applications/baseline/app.py-739-            AND user_id = ?
+applications/baseline/app.py-740-        """,
+applications/baseline/app.py-741-        (
+applications/baseline/app.py-742-            note_id,
+applications/baseline/app.py-743-            session["user_id"]
+--
+applications/baseline/app.py:771:        WHERE id = ?
+applications/baseline/app.py-772-            AND user_id = ?
+applications/baseline/app.py-773-        """,
+applications/baseline/app.py-774-        (
+applications/baseline/app.py-775-            note_id,
+applications/baseline/app.py-776-            session["user_id"]
+--
+applications/remediated/app.py:723:        WHERE id = ?
+applications/remediated/app.py-724-          AND user_id = ?
+applications/remediated/app.py-725-        """,
+applications/remediated/app.py-726-        (
+applications/remediated/app.py-727-            note_id,
+applications/remediated/app.py-728-            session["user_id"]
+--
+applications/remediated/app.py:755:        WHERE id = ?
+applications/remediated/app.py-756-          AND user_id = ?
+applications/remediated/app.py-757-        """,
+applications/remediated/app.py-758-        (
+applications/remediated/app.py-759-            note_id,
+applications/remediated/app.py-760-            session["user_id"]

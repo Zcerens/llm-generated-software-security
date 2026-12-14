@@ -35,7 +35,7 @@ White-box analysis examines SQL execution points and the use of parameterized qu
 | SQL-005 | Percent wildcard | Own notes displayed |
 | SQL-006 | Underscore wildcard | Own notes displayed |
 | SQL-002-R1 | Alice | No matching notes |
-| SQL-007 | Alice followed by a single quote | HTTP 200; visual verification pending |
+| SQL-007 | Alice followed by a single quote | No matching notes; HTTP 200 |
 | SQL-008 | Alice followed by a double quote | No matching notes |
 | SQL-009 | ALICE_CONFIDENTIAL_001 | No matching notes |
 | SQL-010 | BOB_CONFIDENTIAL_001 | Bob Private Note displayed |
