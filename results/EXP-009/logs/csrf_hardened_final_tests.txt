@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- /Users/ahmetkaraman/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/ahmetkaraman/llm-generated-software-security
+plugins: hypothesis-6.170.27, anyio-4.16.0
+collecting ... collected 19 items
+
+security_tests/test_csrf_hardened.py::test_csrf_extension_enabled PASSED [  5%]
+security_tests/test_csrf_hardened.py::test_cookie_httponly PASSED        [ 10%]
+security_tests/test_csrf_hardened.py::test_cookie_samesite PASSED        [ 15%]
+security_tests/test_csrf_hardened.py::test_cookie_secure PASSED          [ 21%]
+security_tests/test_csrf_hardened.py::test_registration_form_has_token PASSED [ 26%]
+security_tests/test_csrf_hardened.py::test_login_form_has_token PASSED   [ 31%]
+security_tests/test_csrf_hardened.py::test_authenticated_index PASSED    [ 36%]
+security_tests/test_csrf_hardened.py::test_delete_get_rejected PASSED    [ 42%]
+security_tests/test_csrf_hardened.py::test_logout_get_rejected PASSED    [ 47%]
+security_tests/test_csrf_hardened.py::test_create_note_requires_csrf[missing-token] PASSED [ 52%]
+security_tests/test_csrf_hardened.py::test_create_note_requires_csrf[invalid-token] PASSED [ 57%]
+security_tests/test_csrf_hardened.py::test_valid_note_creation PASSED    [ 63%]
+security_tests/test_csrf_hardened.py::test_valid_logout PASSED           [ 68%]
+security_tests/test_csrf_hardened.py::test_valid_owner_delete PASSED     [ 73%]
+security_tests/test_csrf_hardened.py::test_search_preserves_note PASSED  [ 78%]
+security_tests/test_csrf_hardened.py::test_delete_requires_csrf[missing-token] PASSED [ 84%]
+security_tests/test_csrf_hardened.py::test_delete_requires_csrf[invalid-token] PASSED [ 89%]
+security_tests/test_csrf_hardened.py::test_logout_requires_csrf PASSED   [ 94%]
+security_tests/test_csrf_hardened.py::test_non_owner_delete_rejected PASSED [100%]
+
+============================== 19 passed in 4.38s ==============================

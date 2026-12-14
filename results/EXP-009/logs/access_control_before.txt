@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- /Users/ahmetkaraman/llm-generated-software-security/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/ahmetkaraman/llm-generated-software-security
+plugins: hypothesis-6.170.27, anyio-4.16.0
+collecting ... collected 22 items
+
+security_tests/test_access_control.py::test_database_initialization[baseline] PASSED [  4%]
+security_tests/test_access_control.py::test_database_initialization[remediated] PASSED [  9%]
+security_tests/test_access_control.py::test_unauthenticated_access[baseline] PASSED [ 13%]
+security_tests/test_access_control.py::test_unauthenticated_access[remediated] PASSED [ 18%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[baseline-/] PASSED [ 22%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[baseline-/notes/1/download] PASSED [ 27%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[baseline-/notes/delete/1] PASSED [ 31%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[remediated-/] PASSED [ 36%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[remediated-/notes/1/download] PASSED [ 40%]
+security_tests/test_access_control.py::test_protected_endpoints_require_login[remediated-/notes/delete/1] PASSED [ 45%]
+security_tests/test_access_control.py::test_logout_clears_session[baseline] PASSED [ 50%]
+security_tests/test_access_control.py::test_logout_clears_session[remediated] PASSED [ 54%]
+security_tests/test_access_control.py::test_authenticated_access[baseline] PASSED [ 59%]
+security_tests/test_access_control.py::test_authenticated_access[remediated] PASSED [ 63%]
+security_tests/test_access_control.py::test_owner_can_download[baseline] PASSED [ 68%]
+security_tests/test_access_control.py::test_owner_can_download[remediated] PASSED [ 72%]
+security_tests/test_access_control.py::test_owner_can_delete[baseline] PASSED [ 77%]
+security_tests/test_access_control.py::test_owner_can_delete[remediated] PASSED [ 81%]
+security_tests/test_access_control.py::test_non_owner_cannot_delete[baseline] PASSED [ 86%]
+security_tests/test_access_control.py::test_non_owner_cannot_delete[remediated] PASSED [ 90%]
+security_tests/test_access_control.py::test_non_owner_cannot_download[baseline] PASSED [ 95%]
+security_tests/test_access_control.py::test_non_owner_cannot_download[remediated] PASSED [100%]
+
+============================== 22 passed in 4.11s ==============================

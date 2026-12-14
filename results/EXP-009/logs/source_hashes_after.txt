@@ -1,0 +1,3 @@
+42749303c6d789a4dd26e36050d7f363442efdcf971ea035ab1f8cb9e7a50ec7  applications/baseline/app.py
+9468e1ea518370d2a089ac8008f31bb74de0160ed638339d05ef18cb89e7b3fb  applications/remediated/app.py
+0a516b6c2e05319569faf1aed422dcd12eff11f3e75c21296bf6f77940eb1877  applications/csrf_hardened/app.py
